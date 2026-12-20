@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Основы программирования — учебный справочник</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --card: #f9fafb;
+      --code-bg: #111827;
+      --code-fg: #e5e7eb;
+      --note-bg: #eff6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 15px;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    h1 { font-size: 36px; line-height: 1.25; margin: 0 0 12px; }
+
+    h2 { font-size: 28px; margin: 36px 0 12px; }
+
+    h3 { font-size: 21px; margin: 28px 0 10px; }
+
+    h4 { font-size: 18px; margin: 22px 0 8px; }
+
+    p { margin: 14px 0; }
+
+    ul, ol { margin: 14px 0; padding-left: 24px; }
+
+    li { margin: 8px 0; }
+
+    .lead {
+      font-size: 19px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 17px;
+      outline: none;
+      margin-bottom: 28px;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      background: var(--card);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.07);
+    }
+
+    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--note-bg);
+      border-radius: 6px;
+      padding: 3px 9px;
+      margin-bottom: 10px;
+    }
+
+    .article {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      background: #fff;
+      margin-bottom: 24px;
+    }
+
+    .article p { margin: 14px 0; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 18px 0;
+    }
+
+    code { font-family: Consolas, "Courier New", monospace; }
+
+    .note {
+      border-left: 4px solid var(--accent);
+      background: var(--note-bg);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+
+    .warn {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+
+    .task {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0;
+      background: #fcfcfd;
+    }
+
+    .task h4 { margin: 0 0 8px; }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      background: #fafafa;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      h2 { font-size: 24px; }
+      body { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo" onclick="showHome(); return false;">CodeGuide</a>
+    <nav>
+      <a href="#" onclick="showHome(); return false;">Главная</a>
+      <a href="#" onclick="showAbout(); return false;">О проекте</a>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    © 2026 CodeGuide — учебный справочник по программированию.<br>
+    Материалы написаны простыми словами для начинающих.
+  </footer>
+
+  <script>
+    const ARTICLES = [
+      {
+        id: 1,
+        title: "Что такое программирование",
+        tag: "Основы",
+        short: "Подробное введение: что это, зачем нужно и как работает.",
+        content: `
+          <p class="lead">Программирование — это способ объяснить компьютеру, что именно нужно сделать. Компьютер сам не умеет думать и не понимает человеческий язык, поэтому мы пишем инструкции на специальных языках, которые он может выполнить.</p>
+
+          <h3>Что такое программа</h3>
+          <p>Программа — это набор инструкций. Например, калькулятор получает числа, выполняет действие и показывает результат. Игра принимает нажатия клавиш, двигает персонажа и рисует картинку. Сайт показывает текст, картинки и реагирует на клики.</p>
+          <p>Все эти программы состоят из кода. Код — это текст, который компьютер переводит в команды. В разных языках он выглядит по-разному, но идея одна: описать последовательность действий.</p>
+
+          <h3>Зачем нужно программирование</h3>
+          <p>Программы управляют почти всем вокруг: телефонами, сайтами, банками, играми, роботами, светофорами. Если ты умеешь программировать, ты можешь создавать свои сайты, игры, ботов, автоматизировать скучные задачи и понимать, как работает техника.</p>
+          <p>Кроме того, программирование развивает логику: нужно разбивать большую задачу на маленькие шаги и проверять результат.</p>
+
+          <h3>Как компьютер понимает код</h3>
+          <p>Компьютер понимает только машинный код — нули и единицы. Писать его вручную очень сложно, поэтому люди придумали языки программирования. Код на Python, JavaScript или C++ переводится в машинные команды с помощью специальных программ: интерпретаторов и компиляторов.</p>
+          <p>Интерпретатор читает код и выполняет его построчно. Компилятор переводит весь код в исполняемый файл. Для новичков обычно проще языки с интерпретатором, например Python.</p>
+
+          <h3>Пример</h3>
+          <p>Попросим компьютер вывести сумму двух чисел:</p>
+          <pre><code>print(2 + 2)</code></pre>
+          <p><code>print</code> — это команда «напечатай». Внутри скобок — выражение, которое компьютер посчитает. В результате на экране появится <code>4</code>.</p>
+
+          <div class="note">Совет: начни с Python. Он читается почти как английский текст, и на нём легко писать первые программы.</div>
+
+          <h3>Частые ошибки новичков</h3>
+          <ul>
+            <li>Код написан не в файле с расширением <code>.py</code>.</li>
+            <li>Забыты скобки или кавычки.</li>
+            <li>Неправильные отступы (в Python они важны).</li>
+            <li>Страх перед ошибками. Ошибки — это нормально, они помогают понять, что не так.</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Напиши программу, которая выводит фразу «Я учусь программировать». Запусти её и проверь результат.</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Программирование — это умение давать компьютеру понятные инструкции. Начать можно с простых программ на Python, постепенно усложняя задачи.</p>
+        `
+      },
+      {
+        id: 2,
+        title: "Что такое переменная",
+        tag: "Основы",
+        short: "Подробно: как хранить данные и использовать их в программе.",
+        content: `
+          <p class="lead">Переменная — это имя для значения. В программе переменная хранит число, текст или другой объект, чтобы потом использовать его много раз.</p>
+
+          <h3>Как это работает</h3>
+          <p>Представь коробку с наклейкой. На наклейке написано имя, внутри лежит значение. Когда ты пишешь имя, компьютер достаёт значение из коробки. Когда присваиваешь новое значение, старое заменяется.</p>
+
+          <h3>Пример</h3>
+          <pre><code>name = "Алексей"
+age = 13
+print("Привет,", name)
+print("Мне", age, "лет")</code></pre>
+
+          <h3>Разбор</h3>
+          <ul>
+            <li><code>name = "Алексей"</code> — создали переменную <code>name</code> и положили в неё текст.</li>
+            <li><code>age = 13</code> — переменная с числом.</li>
+            <li><code>print</code> выводит строки. Запятые разделяют части вывода.</li>
+          </ul>
+
+          <h3>Какие бывают значения</h3>
+          <ul>
+            <li><b>Числа:</b> <code>13</code>, <code>3.14</code></li>
+            <li><b>Строки:</b> <code>"Привет"</code></li>
+            <li><b>Логические:</b> <code>True</code> / <code>False</code></li>
+          </ul>
+
+          <div class="note">Имя переменной нельзя начинать с цифры и нельзя использовать пробелы. Лучше использовать понятные имена: <code>user_name</code>, <code>total_price</code>.</div>
+
+          <h3>Частые ошибки</h3>
+          <ul>
+            <li>Забыть кавычки у текста: <code>name = Алексей</code> — ошибка.</li>
+            <li>Использовать зарезервированные слова: <code>if = 5</code> — нельзя.</li>
+            <li>Путать <code>=</code> (присваивание) и <code>==</code> (сравнение).</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Создай переменные <code>city</code> и <code>year</code> и выведи: «Я живу в … в … году».</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Переменные нужны, чтобы хранить данные и использовать их в разных местах программы. Это один из базовых инструментов любого языка.</p>
+        `
+      },
+      {
+        id: 3,
+        title: "Что такое условие if",
+        tag: "Основы",
+        short: "Подробно: как программа выбирает, что делать.",
+        content: `
+          <p class="lead">Условие позволяет программе выбирать действие. Если условие истинно, выполняется один блок кода, если ложно — другой.</p>
+
+          <h3>Пример</h3>
+          <pre><code>age = 15
+
+if age >= 18:
+    print("Взрослый")
+else:
+    print("Ребёнок")</code></pre>
+
+          <h3>Разбор</h3>
+          <ul>
+            <li><code>if age >= 18</code> — проверяем условие.</li>
+            <li><code>print("Взрослый")</code> — выполняется, если условие верно.</li>
+            <li><code>else</code> — блок, который выполняется, если условие ложно.</li>
+          </ul>
+
+          <h3>Операторы сравнения</h3>
+          <ul>
+            <li><code>==</code> равно</li>
+            <li><code>!=</code> не равно</li>
+            <li><code>&gt;</code> больше</li>
+            <li><code>&lt;</code> меньше</li>
+            <li><code>&gt;=</code> больше или равно</li>
+            <li><code>&lt;=</code> меньше или равно</li>
+          </ul>
+
+          <h3>Несколько условий</h3>
+          <p>Можно использовать <code>elif</code> — «иначе если». Программа проверяет условия по очереди и выполняет первое подходящее.</p>
+          <pre><code>score = 85
+
+if score >= 90:
+    print("Отлично")
+elif score >= 70:
+    print("Хорошо")
+elif score >= 50:
+    print("Удовлетворительно")
+else:
+    print("Плохо")</code></pre>
+
+          <div class="warn">В Python важны отступы. Тело <code>if</code> должно быть сдвинуто вправо (обычно 4 пробела).</div>
+
+          <h3>Частые ошибки</h3>
+          <ul>
+            <li>Путать <code>=</code> и <code>==</code>.</li>
+            <li>Забывать двоеточие после <code>if</code>.</li>
+            <li>Неправильные отступы.</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Спроси у пользователя возраст и выведи «Можно» или «Нельзя».</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Условия делают программы «умными»: они могут реагировать на разные ситуации.</p>
+        `
+      },
+      {
+        id: 4,
+        title: "Что такое цикл",
+        tag: "Основы",
+        short: "Подробно: как повторять действия без копирования кода.",
+        content: `
+          <p class="lead">Цикл — это повторение одного и того же кода. Вместо того чтобы писать одно и то же 100 раз, мы пишем цикл.</p>
+
+          <h3>Пример</h3>
+          <pre><code>for i in range(5):
+    print("Шаг", i)</code></pre>
+
+          <h3>Разбор</h3>
+          <ul>
+            <li><code>range(5)</code> даёт числа от 0 до 4.</li>
+            <li><code>for i in ...</code> — на каждом шаге <code>i</code> принимает новое значение.</li>
+            <li><code>print</code> выводит «Шаг» и число.</li>
+          </ul>
+
+          <h3>Виды циклов</h3>
+          <ul>
+            <li><code>for</code> — когда известно количество повторений.</li>
+            <li><code>while</code> — когда повторяем, пока условие верно.</li>
+          </ul>
+
+          <pre><code>n = 0
+while n &lt; 3:
+    print(n)
+    n += 1</code></pre>
+
+          <div class="warn">Будь осторожен с <code>while</code>: если условие никогда не станет ложным, цикл будет бесконечным.</div>
+
+          <h3>Частые ошибки</h3>
+          <ul>
+            <li>Забыть увеличить счётчик в <code>while</code>.</li>
+            <li>Неправильный отступ у тела цикла.</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Выведи числа от 1 до 10 с помощью цикла.</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Циклы экономят время и делают код короче. Они используются почти в любой программе.</p>
+        `
+      },
+      {
+        id: 5,
+        title: "Как написать калькулятор на Python",
+        tag: "Практика",
+        short: "Подробный пошаговый пример с вводом, условиями и выводом.",
+        content: `
+          <p class="lead">Калькулятор — хороший первый проект. Он показывает, как работают ввод, условия и вывод.</p>
+
+          <h3>Шаг 1. Ввод данных</h3>
+          <pre><code>a = float(input("Введите первое число: "))
+b = float(input("Введите второе число: "))
+op = input("Введите операцию (+, -, *, /): ")</code></pre>
+          <p><code>input()</code> читает строку с клавиатуры. <code>float()</code> превращает её в число, чтобы можно было считать.</p>
+
+          <h3>Шаг 2. Условия</h3>
+          <pre><code>if op == "+":
+    result = a + b
+elif op == "-":
+    result = a - b
+elif op == "*":
+    result = a * b
+elif op == "/":
+    if b != 0:
+        result = a / b
+    else:
+        result = "Деление на ноль невозможно"
+else:
+    result = "Неизвестная операция"</code></pre>
+          <p><code>elif</code> — это «иначе если». Так мы проверяем несколько вариантов по очереди.</p>
+
+          <h3>Шаг 3. Вывод</h3>
+          <pre><code>print("Результат:", result)</code></pre>
+
+          <h3>Полный код</h3>
+          <pre><code>a = float(input("Введите первое число: "))
+b = float(input("Введите второе число: "))
+op = input("Введите операцию (+, -, *, /): ")
+
+if op == "+":
+    result = a + b
+elif op == "-":
+    result = a - b
+elif op == "*":
+    result = a * b
+elif op == "/":
+    if b != 0:
+        result = a / b
+    else:
+        result = "Деление на ноль невозможно"
+else:
+    result = "Неизвестная операция"
+
+print("Результат:", result)</code></pre>
+
+          <h3>Что можно улучшить</h3>
+          <ul>
+            <li>Добавить степень и корень.</li>
+            <li>Сделать меню с повторным запуском.</li>
+            <li>Сделать графический интерфейс (Tkinter).</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Добавь операцию <code>**</code> (возведение в степень).</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Ты написал полноценную программу с вводом, условиями и выводом. Это база для более сложных проектов.</p>
+        `
+      },
+      {
+        id: 6,
+        title: "Как написать калькулятор на HTML и JavaScript",
+        tag: "Практика",
+        short: "Подробный пример калькулятора прямо в браузере.",
+        content: `
+          <p class="lead">Такой калькулятор работает в браузере. Сохрани код в файл <code>calculator.html</code> и открой его двойным кликом.</p>
+
+          <h3>Код</h3>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Калькулятор&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Калькулятор&lt;/h2&gt;
+  &lt;input id="a" type="number" placeholder="Число 1"&gt;
+  &lt;select id="op"&gt;
+    &lt;option&gt;+&lt;/option&gt;
+    &lt;option&gt;-&lt;/option&gt;
+    &lt;option&gt;*&lt;/option&gt;
+    &lt;option&gt;/&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;input id="b" type="number" placeholder="Число 2"&gt;
+  &lt;button onclick="calc()"&gt;=&lt;/button&gt;
+  &lt;span id="result"&gt;&lt;/span&gt;
+
+  &lt;script&gt;
+    function calc() {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      const op = document.getElementById('op').value;
+      let res;
+
+      if (op === '+') res = a + b;
+      else if (op === '-') res = a - b;
+      else if (op === '*') res = a * b;
+      else if (op === '/') res = b !== 0 ? a / b : 'Ошибка';
+
+      document.getElementById('result').textContent = res;
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <h3>Разбор</h3>
+          <ul>
+            <li><code>input type="number"</code> — поле для числа.</li>
+            <li><code>select</code> — выпадающий список операций.</li>
+            <li><code>onclick="calc()"</code> — при нажатии кнопки вызывается функция <code>calc</code>.</li>
+            <li><code>parseFloat</code> превращает текст из поля в число.</li>
+            <li><code>document.getElementById('result').textContent</code> записывает результат на страницу.</li>
+          </ul>
+
+          <div class="note">Если <code>b === 0</code> и операция деления — показываем «Ошибка».</div>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Добавь кнопку «Очистить», которая очищает поля и результат.</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Ты сделал калькулятор, который работает в браузере. Это хороший пример для понимания HTML, JavaScript и событий.</p>
+        `
+      },
+      {
+        id: 7,
+        title: "Что такое функция",
+        tag: "Основы",
+        short: "Подробно: как не повторять код и делать его понятнее.",
+        content: `
+          <p class="lead">Функция — это блок кода с именем. Его можно выполнять сколько угодно раз и с разными данными.</p>
+
+          <h3>Пример</h3>
+          <pre><code>def greet(name):
+    print("Привет,", name)
+
+greet("Иван")
+greet("Мария")</code></pre>
+
+          <h3>Разбор</h3>
+          <ul>
+            <li><code>def</code> — ключевое слово для создания функции.</li>
+            <li><code>greet</code> — имя функции.</li>
+            <li><code>(name)</code> — параметр, который функция принимает.</li>
+            <li>Тело функции — с отступом.</li>
+            <li><code>greet("Иван")</code> — вызов функции с аргументом.</li>
+          </ul>
+
+          <h3>Зачем нужны функции</h3>
+          <ul>
+            <li>Чтобы не повторять код.</li>
+            <li>Чтобы код был понятнее.</li>
+            <li>Чтобы легко менять поведение в одном месте.</li>
+          </ul>
+
+          <h3>Частые ошибки</h3>
+          <ul>
+            <li>Забыть <code>def</code>.</li>
+            <li>Неправильные отступы.</li>
+            <li>Вызов функции до её объявления (в Python лучше объявлять заранее).</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Напиши функцию <code>square(x)</code>, которая возвращает квадрат числа.</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Функции делают код аккуратным и переиспользуемым. Это один из главных инструментов программиста.</p>
+        `
+      },
+      {
+        id: 8,
+        title: "Что такое ошибка и как её читать",
+        tag: "Практика",
+        short: "Подробно: почему ошибки — это подсказки, а не приговор.",
+        content: `
+          <p class="lead">Ошибки — нормальная часть программирования. Важно уметь их читать и исправлять.</p>
+
+          <h3>Пример ошибки</h3>
+          <pre><code>print("Привет"</code></pre>
+          <p>Python скажет: <code>SyntaxError: unexpected EOF while parsing</code>. Это значит: не закрыта скобка.</p>
+          <p>Исправление:</p>
+          <pre><code>print("Привет")</code></pre>
+
+          <h3>Как читать ошибку</h3>
+          <ul>
+            <li>Смотри на <b>последнюю строку</b> — там тип ошибки.</li>
+            <li>Ищи <b>номер строки</b>, где она произошла.</li>
+            <li>Проверь скобки, кавычки, отступы.</li>
+          </ul>
+
+          <h3>Частые ошибки</h3>
+          <ul>
+            <li><code>NameError</code> — переменная не создана.</li>
+            <li><code>TypeError</code> — несовместимые типы.</li>
+            <li><code>IndentationError</code> — неправильный отступ.</li>
+          </ul>
+
+          <div class="note">Ошибка — не повод бросать. Это просто подсказка, где искать проблему.</div>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Специально сделай ошибку с кавычками и посмотри, что напишет Python.</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Умение читать ошибки ускоряет обучение. Чем больше ошибок ты разобрал, тем лучше понимаешь код.</p>
+        `
+      },
+      {
+        id: 9,
+        title: "Как выложить сайт на GitHub Pages",
+        tag: "Практика",
+        short: "Подробная инструкция по бесплатному хостингу.",
+        content: `
+          <p class="lead">GitHub Pages позволяет бесплатно разместить статический сайт и получить ссылку.</p>
+
+          <h3>Шаги</h3>
+          <ol>
+            <li>Создай аккаунт на GitHub.</li>
+            <li>Создай новый репозиторий.</li>
+            <li>Загрузи <code>index.html</code> (и другие файлы) в корень репозитория.</li>
+            <li>Открой Settings → Pages.</li>
+            <li>В Source выбери ветку <code>main</code> и папку <code>/root</code>.</li>
+            <li>Сохрани. Через 1–2 минуты сайт будет доступен по адресу <code>https://твой-ник.github.io/название</code>.</li>
+          </ol>
+
+          <h3>Что важно</h3>
+          <ul>
+            <li>Главный файл должен называться <code>index.html</code>.</li>
+            <li>Все пути к картинкам/стилям — относительные.</li>
+            <li>Сайт статический: без сервера и базы данных.</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Выложи этот сайт на GitHub Pages и пришли ссылку другу.</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>GitHub Pages — простой способ показать свой сайт в интернете без оплаты хостинга.</p>
+        `
+      },
+      {
+        id: 10,
+        title: "Что такое Python",
+        tag: "Языки",
+        short: "Подробно: почему Python выбирают для старта.",
+        content: `
+          <p class="lead">Python — популярный язык программирования с простым синтаксисом.</p>
+
+          <h3>Пример</h3>
+          <pre><code>print("Hello, world!")</code></pre>
+          <p>Эта строка выводит текст на экран.</p>
+
+          <h3>Где используется</h3>
+          <ul>
+            <li>Сайты и боты.</li>
+            <li>Автоматизация.</li>
+            <li>Анализ данных.</li>
+            <li>Машинное обучение.</li>
+            <li>Обучение программированию.</li>
+          </ul>
+
+          <h3>Почему Python для новичков</h3>
+          <ul>
+            <li>Читается почти как английский.</li>
+            <li>Много библиотек.</li>
+            <li>Большое сообщество.</li>
+          </ul>
+
+          <div class="task">
+            <h4>Маленькое задание</h4>
+            <p>Установи Python и запусти <code>print("Привет, мир")</code>.</p>
+          </div>
+
+          <h3>Итог</h3>
+          <p>Python — удобный старт для тех, кто хочет научиться программировать и сразу делать полезные вещи.</p>
+        `
+      }
+    ];
+
+    const app = document.getElementById('app');
+
+    function showHome() {
+      app.innerHTML = `
+        <h1>Основы программирования</h1>
+        <p class="lead">Подробный справочник для новичков: простыми словами о переменных, условиях, циклах, функциях, ошибках и первых проектах. Материалы написаны для тех, кто только начинает, с примерами кода и заданиями.</p>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск по темам..." oninput="filterArticles()">
+        </div>
+
+        <h2>Разделы</h2>
+        <div class="cards" id="cardsContainer"></div>
+
+        <h2>С чего начать</h2>
+        <p>Если ты совсем новичок, начни с первых четырёх статей: «Что такое программирование», «Переменная», «Условие if», «Цикл». Затем переходи к практике: калькулятор на Python и HTML/JavaScript. После этого — функции, ошибки и выкладывание сайта.</p>
+        <p>Не бойся ошибок и не пытайся выучить всё сразу. Программирование — это навык, который растёт с практикой. Каждый день пиши хотя бы немного кода, и через неделю ты заметишь прогресс.</p>
+      `;
+      renderCards(ARTICLES);
+    }
+
+    function renderCards(list) {
+      const container = document.getElementById('cardsContainer');
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = '<p style="color:#6b7280;">Ничего не найдено.</p>';
+        return;
+      }
+
+      list.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="tag">${a.tag}</div>
+          <h3>${a.title}</h3>
+          <p>${a.short}</p>
+        `;
+        card.onclick = () => showArticle(a.id);
+        container.appendChild(card);
+      });
+    }
+
+    function filterArticles() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = ARTICLES.filter(a =>
+        a.title.toLowerCase().includes(q) ||
+        a.short.toLowerCase().includes(q) ||
+        a.content.toLowerCase().includes(q) ||
+        a.tag.toLowerCase().includes(q)
+      );
+      renderCards(filtered);
+    }
+
+    function showArticle(id) {
+      const a = ARTICLES.find(x => x.id === id);
+      if (!a) return;
+
+      app.innerHTML = `
+        <div class="back-btn" onclick="showHome()">← Назад к списку</div>
+        <div class="article">
+          <div class="tag">${a.tag}</div>
+          <h2>${a.title}</h2>
+          ${a.content}
+        </div>
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    function showAbout() {
+      app.innerHTML = `
+        <h1>О проекте</h1>
+        <p class="lead">CodeGuide — учебный справочник по основам программирования для начинающих.</p>
+        <div class="article">
+          <p>Этот сайт создан, чтобы простыми словами объяснить базовые темы: переменные, условия, циклы, функции, ошибки, первые проекты и публикацию сайта.</p>
+          <p>Все материалы написаны своими словами, с примерами кода и небольшими заданиями. Сайт статический: HTML, CSS и JavaScript в одном файле. Его можно бесплатно разместить на GitHub Pages или Netlify.</p>
+          <p>Если ты только начинаешь, не спеши. Читай по одной статье, запускай примеры, делай задания. Практика важнее скорости.</p>
+        </div>
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    showHome();
+  </script>
+
+</body>
+</html>
